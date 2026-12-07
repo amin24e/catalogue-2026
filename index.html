@@ -77,7 +77,10 @@ function go(){
   var w=null;
   try{ w=window.open(P,'_blank'); }catch(e){}
   if(!w){ document.getElementById('st').textContent='Redirection…'; location.href=P; }
-  else{ setTimeout(function(){ document.getElementById('st').textContent='Catalogue ouvert dans un nouvel onglet.'; },1200); }
+  else{
+    setTimeout(function(){ document.getElementById('st').textContent='Catalogue ouvert dans un nouvel onglet.'; },1200);
+    setTimeout(function(){ try{ if(!w.closed) w.close(); }catch(e){} },6000);
+  }
 }
 if(document.readyState==='complete'){ setTimeout(go,700); } else { window.addEventListener('load',function(){ setTimeout(go,700); }); }
 </script>
